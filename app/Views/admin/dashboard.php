@@ -26,43 +26,71 @@ $waPhone = function (?string $tel): string {
     </div>
   </div>
 
-  <!-- KPIs Clickeables y Sobrios -->
-  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8 animate-fade-up">
-    <a href="<?= e(base_url('/admin/corredores')) ?>" class="sport-card rounded-2xl p-5 hover:-translate-y-0.5 transition block">
-      <div class="flex items-center justify-between text-xs uppercase text-slate-400 font-semibold">
-        <span>Atletas Únicos</span>
-        <span class="text-slate-500">→</span>
+  <!-- 4 Tarjetas: Solución directa a los 4 Dolores de Conquista Chile (Ev1.pptx) -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8 animate-fade-up">
+    <!-- Dolor 1: Datos dispersos -->
+    <div class="sport-card rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-0.5 bg-[#EA580C]"></div>
+      <div>
+        <div class="text-[10px] font-bold uppercase tracking-widest text-[#EA580C]">01 · Datos Dispersos</div>
+        <div class="font-display text-4xl font-extrabold text-white mt-1.5"><?= (int) $kpis['atletas_unicos'] ?> <span class="text-base font-sans font-normal text-slate-400">en base única</span></div>
+        <p class="text-xs text-slate-400 mt-1">
+          <?= (int) $kpis['pendientes_revision'] ?> registros en bandeja para cruce sin duplicar.
+        </p>
       </div>
-      <div class="font-display text-4xl font-extrabold text-white mt-1.5"><?= (int) $kpis['atletas_unicos'] ?></div>
-      <div class="text-[11px] text-slate-400 mt-1">Base histórica consolidada</div>
-    </a>
+      <a href="<?= e(base_url('/admin/importar')) ?>" class="mt-4 pt-3 border-t border-[#1E293B] text-xs font-bold text-slate-200 hover:text-[#EA580C] flex items-center justify-between transition">
+        <span>Importar &amp; Revisar Duplicados</span>
+        <span>→</span>
+      </a>
+    </div>
 
-    <a href="<?= e(base_url('/admin/corredores')) ?>" class="sport-card rounded-2xl p-5 hover:-translate-y-0.5 transition block">
-      <div class="flex items-center justify-between text-xs uppercase text-slate-400 font-semibold">
-        <span>Tasa de Recurrencia</span>
-        <span class="text-slate-500">→</span>
+    <!-- Dolor 2: Fidelización -->
+    <div class="sport-card rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-0.5 bg-amber-400"></div>
+      <div>
+        <div class="text-[10px] font-bold uppercase tracking-widest text-amber-300">02 · Fidelización</div>
+        <div class="font-display text-4xl font-extrabold text-white mt-1.5"><?= count($cuadroHonor) ?> <span class="text-base font-sans font-normal text-slate-400">Cuadro Honor</span></div>
+        <p class="text-xs text-slate-400 mt-1">
+          <?= e((string) $kpis['tasa_recurrencia']) ?>% de recurrencia (2+ carreras).
+        </p>
       </div>
-      <div class="font-display text-4xl font-extrabold text-[#EA580C] mt-1.5"><?= e((string) $kpis['tasa_recurrencia']) ?>%</div>
-      <div class="text-[11px] text-slate-400 mt-1">Atletas con 2+ carreras</div>
-    </a>
+      <a href="<?= e(base_url('/admin/corredores')) ?>" class="mt-4 pt-3 border-t border-[#1E293B] text-xs font-bold text-slate-200 hover:text-amber-300 flex items-center justify-between transition">
+        <span>Ver Trayectoria &amp; Tiempos</span>
+        <span>→</span>
+      </a>
+    </div>
 
-    <a href="<?= e(base_url('/admin/avisos')) ?>" class="sport-card rounded-2xl p-5 hover:-translate-y-0.5 transition block">
-      <div class="flex items-center justify-between text-xs uppercase text-slate-400 font-semibold">
-        <span>Consentimiento Activo</span>
-        <span class="text-slate-500">→</span>
+    <!-- Dolor 3: Trabajo manual y Ley de Datos 2026 -->
+    <div class="sport-card rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-0.5 bg-emerald-400"></div>
+      <div>
+        <div class="text-[10px] font-bold uppercase tracking-widest text-emerald-300">03 · Avisos &amp; Ley 2026</div>
+        <div class="font-display text-4xl font-extrabold text-white mt-1.5"><?= e((string) $kpis['pct_consentimiento']) ?>% <span class="text-base font-sans font-normal text-slate-400">autorizados</span></div>
+        <p class="text-xs text-slate-400 mt-1">
+          Segmentación automática sin mensajes masivos ilegales.
+        </p>
       </div>
-      <div class="font-display text-4xl font-extrabold text-white mt-1.5"><?= e((string) $kpis['pct_consentimiento']) ?>%</div>
-      <div class="text-[11px] text-slate-400 mt-1">Ley Protección Datos 2026</div>
-    </a>
+      <a href="<?= e(base_url('/admin/avisos')) ?>" class="mt-4 pt-3 border-t border-[#1E293B] text-xs font-bold text-slate-200 hover:text-emerald-300 flex items-center justify-between transition">
+        <span>Enviar Aviso Segmentado</span>
+        <span>→</span>
+      </a>
+    </div>
 
-    <a href="<?= e(base_url('/admin/reportes')) ?>" class="sport-card rounded-2xl p-5 hover:-translate-y-0.5 transition block">
-      <div class="flex items-center justify-between text-xs uppercase text-slate-400 font-semibold">
-        <span>Turistas Extranjeros</span>
-        <span class="text-slate-500">→</span>
+    <!-- Dolor 4: Reportes para Auspiciadores -->
+    <div class="sport-card rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-0.5 bg-sky-400"></div>
+      <div>
+        <div class="text-[10px] font-bold uppercase tracking-widest text-sky-300">04 · Datos para Auspicios</div>
+        <div class="font-display text-4xl font-extrabold text-white mt-1.5"><?= $crecimientoPct >= 0 ? '+' : '' ?><?= e((string) $crecimientoPct) ?>% <span class="text-base font-sans font-normal text-slate-400">vs 2025</span></div>
+        <p class="text-xs text-slate-400 mt-1">
+          <?= (int) $kpis['turistas_extranjeros'] ?> atletas extranjeros · Datos agrupados.
+        </p>
       </div>
-      <div class="font-display text-4xl font-extrabold text-white mt-1.5"><?= (int) $kpis['turistas_extranjeros'] ?></div>
-      <div class="text-[11px] text-slate-400 mt-1">Argentina · Alemania · Suiza</div>
-    </a>
+      <a href="<?= e(base_url('/admin/reportes')) ?>" class="mt-4 pt-3 border-t border-[#1E293B] text-xs font-bold text-slate-200 hover:text-sky-300 flex items-center justify-between transition">
+        <span>Reportes Anonimizados</span>
+        <span>→</span>
+      </a>
+    </div>
   </div>
 
   <!-- Gráfico + Cumpleaños del Mes -->
