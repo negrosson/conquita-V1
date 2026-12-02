@@ -1,0 +1,4 @@
+nombre_completo;rut_pasaporte;email;telefono;pais;genero;fecha_nacimiento;evento_nombre;dorsal;categoria;tiempo_oficial
+Carlos Munoz;16.482.910-3;carlos.munoz@osorno.cl;+56 9 8412 3301;Chile;M;1988-12-02;Conquista Volcán Osorno (CVO) 2027;CVO-109;Máster A Varones;
+Lukas Weber;DE-99284110;lukas.weber@munich-outdoor.de;+49 170 4481920;Alemania;M;1992-03-11;Antillanca Trail Run 2026;ANT-301;Trail 32K Varones;
+Fernanda Lagos;19.882.104-2;fernanda.lagos@puertomontt.cl;+56 9 9123 4455;Chile;F;1995-08-22;Conquista Volcán Osorno (CVO) 2027;CVO-512;Damas General;
